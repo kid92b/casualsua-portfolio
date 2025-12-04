@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CASUALSUA — Checkout</title>
+  <meta name="description" content="CASUALSUA — оформлення замовлення. Контактні дані, доставка, оплата та підтвердження у кілька кроків.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light" class="checkout-page">
+  <div class="page">
+    <header class="checkout-topbar">
+      <div class="container checkout-topbar__inner">
+        <div class="checkout-brand">
+          <a href="index.html" class="checkout-brand__logo" aria-label="CASUALSUA">
+            <span class="logo__mark"></span>
+            <span class="logo__text">CASUALSUA</span>
+          </a>
+          <span class="checkout-breadcrumb" data-i18n="checkout.breadcrumb">Оформлення замовлення</span>
+        </div>
+        <div class="checkout-actions">
+          <div class="lang-switcher">
+            <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="uk">UA</button>
+            <button class="lang-switcher__btn" data-lang="en">EN</button>
+            <button class="lang-switcher__btn" data-lang="pl">PL</button>
+          </div>
+          <a class="checkout-link" href="index.html#shop" data-i18n="checkout.backToShop">Повернутись до магазину</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="checkout">
+      <div class="container checkout__grid">
+        <section class="checkout__form">
+          <div class="checkout__head">
+            <h1 data-i18n="checkout.title">Оформлення замовлення</h1>
+            <p class="checkout__subtitle" data-i18n="checkout.subtitle">
+              Заповніть дані для доставки та оплати. Це демо-версія, замовлення відправляється в Telegram.
+            </p>
+          </div>
+
+          <form id="checkoutForm" class="checkout-form">
+            <div class="form-message" id="formMessage" role="alert"></div>
+
+            <div class="checkout-section">
+              <div class="checkout-section__head">
+                <span class="checkout-section__kicker" data-i18n="checkout.contact">Контактні дані</span>
+              </div>
+              <div class="form-grid">
+                <label class="field">
+                  <span data-i18n="checkout.fields.firstName">Імʼя</span>
+                  <input type="text" name="firstName" required data-i18n-placeholder="checkout.placeholders.firstName" placeholder="Ваше імʼя">
+                </label>
+                <label class="field">
+                  <span data-i18n="checkout.fields.lastName">Прізвище</span>
+                  <input type="text" name="lastName" required data-i18n-placeholder="checkout.placeholders.lastName" placeholder="Ваше прізвище">
+                </label>
+                <label class="field">
+                  <span data-i18n="checkout.fields.phone">Телефон</span>
+                  <input type="tel" name="phone" required data-i18n-placeholder="checkout.placeholders.phone" placeholder="+380 00 000 00 00">
+                </label>
+                <label class="field">
+                  <span data-i18n="checkout.fields.email">Email</span>
+                  <input type="email" name="email" required data-i18n-placeholder="checkout.placeholders.email" placeholder="you@example.com">
+                </label>
+              </div>
+            </div>
+
+            <div class="checkout-section">
+              <div class="checkout-section__head">
+                <span class="checkout-section__kicker" data-i18n="checkout.delivery">Доставка</span>
+              </div>
+              <div class="form-grid">
+                <label class="field">
+                  <span data-i18n="checkout.fields.city">Місто</span>
+                  <input type="text" name="city" required data-i18n-placeholder="checkout.placeholders.city" placeholder="Київ / Warsaw / Berlin">
+                </label>
+                <label class="field">
+                  <span data-i18n="checkout.fields.address">Адреса / відділення</span>
+                  <input type="text" name="address" required data-i18n-placeholder="checkout.placeholders.address" placeholder="Вулиця або відділення">
+                </label>
+                <label class="field">
+                  <span data-i18n="checkout.fields.deliveryMethod">Спосіб доставки</span>
+                  <select name="deliveryMethod" required>
+                    <option value="" disabled selected data-i18n="checkout.placeholders.deliveryMethod">Оберіть спосіб доставки</option>
+                    <option value="courier" data-i18n="checkout.deliveryOptions.courier">Курʼєр</option>
+                    <option value="pickup" data-i18n="checkout.deliveryOptions.pickup">Самовивіз</option>
+                    <option value="nova" data-i18n="checkout.deliveryOptions.nova">Нова Пошта / InPost</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="checkout-section">
+              <div class="checkout-section__head">
+                <span class="checkout-section__kicker" data-i18n="checkout.payment">Оплата</span>
+              </div>
+              <div class="form-grid form-grid--half">
+                <label class="field">
+                  <span data-i18n="checkout.fields.paymentMethod">Спосіб оплати</span>
+                  <select name="paymentMethod" required>
+                    <option value="" disabled selected data-i18n="checkout.placeholders.paymentMethod">Оберіть спосіб оплати</option>
+                    <option value="card" data-i18n="checkout.paymentOptions.card">Карта online</option>
+                    <option value="cod" data-i18n="checkout.paymentOptions.cod">Післяплата</option>
+                    <option value="paypal" data-i18n="checkout.paymentOptions.paypal">PayPal / Revolut</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span data-i18n="checkout.fields.comment">Коментар</span>
+                  <textarea name="comment" rows="4" data-i18n-placeholder="checkout.placeholders.comment" placeholder="Бажаний розмір, час доставки, нотатки"></textarea>
+                </label>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <aside class="checkout__summary">
+          <div class="summary-card">
+            <div class="summary-card__head">
+              <h3 data-i18n="checkout.orderTitle">Ваше замовлення</h3>
+              <button class="summary-refresh" type="button" id="refreshCart" data-i18n="checkout.refresh">Оновити</button>
+            </div>
+            <div id="orderItems" class="summary-items"></div>
+            <div class="summary-row">
+              <span data-i18n="checkout.subtotal">Сума</span>
+              <span id="orderTotal">€0</span>
+            </div>
+            <button class="btn btn--primary btn--full checkout-submit" type="submit" form="checkoutForm" id="submitOrder" data-i18n="checkout.submit">
+              Підтвердити замовлення
+            </button>
+            <p class="summary-note" data-i18n="checkout.note">
+              Дані надсилаються у Telegram (demo). Без списання коштів.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+    <div class="checkout-modal__backdrop"></div>
+    <div class="checkout-modal__dialog" role="dialog" aria-modal="true">
+      <div class="checkout-modal__content">
+        <h3 data-i18n="checkout.modalTitle">Дякуємо за замовлення!</h3>
+        <p data-i18n="checkout.modalText">Ми отримали ваші дані і звʼяжемося у Telegram чи email для підтвердження.</p>
+        <button class="btn btn--primary" type="button" id="closeModal" data-i18n="checkout.modalClose">Повернутись до магазину</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CASUALSUA – Товар</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+  <header class="header">
+    <div class="header__inner container">
+      <div class="logo">
+        <span class="logo__mark"></span>
+        <span class="logo__text">CASUALSUA</span>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html#shop">← Повернутись до магазину</a>
+      </nav>
+
+      <div class="header__controls">
+        <button class="icon-button" id="themeToggle">☾</button>
+        <button class="icon-button cart-icon" id="cartToggle">
+          <span class="cart-icon__count" id="cartCount">0</span>
+          🛒
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="product-page container" id="productPage"></main>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart" id="cartDrawer">
+    <div class="cart__header">
+      <h3 data-i18n="cart.title">Кошик</h3>
+      <button
+        type="button"
+        class="icon-button cart__close"
+        id="cartClose"
+        aria-label="Close cart"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="cart__body">
+      <div class="cart__items" id="cartItems"></div>
+
+      <div class="cart__empty" id="cartEmpty">
+        <p data-i18n="cart.empty">
+          Кошик порожній. Додайте речі з каталогу.
+        </p>
+      </div>
+    </div>
+
+    <div class="cart__footer">
+      <div class="cart__summary">
+        <span data-i18n="cart.total">Разом</span>
+        <span id="cartTotal">€0</span>
+      </div>
+      <button
+        class="btn btn--primary btn--full"
+        type="button"
+        id="cartCheckout"
+      >
+        <span data-i18n="cart.checkout">
+          Оформити замовлення (demo)
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>

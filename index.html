@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CASUALSUA — curated streetwear store (demo)</title>
+  <meta name="description" content="CASUALSUA — кураторський магазин преміального streetwear та casual. Лімітовані дропи худі, штанів, футболок та курток. Демо-магазин для портфоліо.">
+  <meta property="og:title" content="CASUALSUA — curated streetwear store (demo)" />
+  <meta property="og:description" content="Кураторський магазин преміального streetwear та casual. Лімітовані дропи та вибрані позиції." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://casualsua-demo.example" />
+  <meta property="og:image" content="https://u-niform.com.ua/cdn/shop/files/1_8cc1c070-df4b-4ee8-9721-daf475bef357.png?v=1735549862&width=1200" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000000'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' font-size='24' fill='white' font-family='system-ui, -apple-system, BlinkMacSystemFont, sans-serif'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <div class="page">
+    <header class="header">
+      <div class="header__inner container">
+        <div class="logo">
+          <span class="logo__mark"></span>
+          <span class="logo__text">CASUALSUA</span>
+        </div>
+
+        <nav class="nav">
+          <a href="#hero" data-i18n="nav.home">Головна</a>
+          <a href="#shop" data-i18n="nav.shop">Магазин</a>
+          <a href="#about" data-i18n="nav.about">Про бренд</a>
+          <a href="#contact" data-i18n="nav.contact">Контакти</a>
+        </nav>
+
+        <div class="header__controls">
+          <div class="lang-switcher">
+            <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="uk">UA</button>
+            <button class="lang-switcher__btn" data-lang="en">EN</button>
+            <button class="lang-switcher__btn" data-lang="pl">PL</button>
+          </div>
+
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Theme toggle">
+            ☾
+          </button>
+
+          <button class="icon-button cart-icon" id="cartToggle" type="button">
+            <span>🛒</span>
+            <span class="cart-icon__count" id="cartCount">0</span>
+          </button>
+        </div>
+
+        <button
+          class="icon-button header__burger burger"
+          id="navToggle"
+          type="button"
+          aria-label="Меню"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobile-menu" class="mobile-menu" aria-hidden="true">
+      <a href="#hero">Головна</a>
+      <a href="#shop">Магазин</a>
+      <a href="#about">Про бренд</a>
+      <a href="#contact">Контакти</a>
+      <div class="lang-switcher mobile-lang">
+        <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="uk">UA</button>
+        <button class="lang-switcher__btn" data-lang="en">EN</button>
+        <button class="lang-switcher__btn" data-lang="pl">PL</button>
+      </div>
+      <div class="menu-footer-card">
+        <p class="menu-footer-title">Нові дропи — першими в Telegram</p>
+        <button class="menu-footer-btn" type="button" onclick="window.open('https://t.me/casualsua','_blank')">
+          Відкрити канал
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu-overlay" data-close-menu></div>
+
+    <main>
+      <section class="hero reveal reveal--visible" id="hero">
+        <div class="hero__inner container">
+          <div class="hero__content">
+            <p class="hero__kicker" data-i18n="hero.kicker">
+              Curated streetwear / demo-store
+            </p>
+            <h1 class="hero__title" data-i18n="hero.title">
+              Капсульні дропи, які не носять всі підряд
+            </h1>
+            <p class="hero__subtitle" data-i18n="hero.subtitle">
+              CASUALSUA — селекція преміальних брендів, лімітовані позиції
+              та тільки перевірений оригінал. Жодного масмаркету — тільки речі,
+              які хочеться носити роками.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#shop" class="btn btn--primary" data-i18n="hero.cta">
+                Перейти в магазин
+              </a>
+              <a href="#about" class="btn btn--ghost" data-i18n="hero.secondary">
+                Дізнатись про бренд
+              </a>
+            </div>
+
+            <div class="hero__meta">
+              <span data-i18n="hero.meta.shipping">
+                Відправка з ЄС та України, трек по кожному замовленню
+              </span>
+              <span data-i18n="hero.meta.limited">
+                Лімітовані дропи, без дозапуску колекцій
+              </span>
+            </div>
+        </div>
+
+        <div class="hero__visual">
+            <section class="editorial-card">
+              <div class="editorial-card__badge">EDITORIAL DROP</div>
+              <div class="editorial-card__content">
+                <div class="editorial-card__text">
+                  <h3 class="editorial-card__title">
+                    Капсульний editorial-дроп<br>CASUALSUA
+                  </h3>
+                  <p class="editorial-card__subtitle">
+                    Преміальний streetwear з фокусом на посадці, фактурах та деталях.
+                    Лімітований дроп, який не повторюється.
+                  </p>
+                  <ul class="editorial-card__meta">
+                    <li><span>Дроп:</span> FW’24 / Capsule 01</li>
+                    <li><span>Позицій:</span> 7 одиниць</li>
+                    <li><span>Розміри:</span> XS–XL</li>
+                  </ul>
+                  <a href="#shop" class="editorial-card__cta">
+                    Переглянути дроп
+                  </a>
+                </div>
+                <div class="editorial-card__preview">
+                  <div class="editorial-card__product">
+                    <div class="editorial-card__product-photo"></div>
+                    <div class="editorial-card__product-info">
+                      <div class="editorial-card__product-name">Oversized Hoodie "CASUAL"</div>
+                      <div class="editorial-card__product-price">€120</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="hero__card hero__card--secondary">
+              <div class="hero__stat">
+                <span class="hero__stat-number">24/7</span>
+                <span class="hero__stat-label" data-i18n="hero.stat.support">
+                  підтримка в Telegram
+                </span>
+              </div>
+              <div class="hero__stat">
+                <span class="hero__stat-number">3–5</span>
+                <span class="hero__stat-label" data-i18n="hero.stat.days">
+                  днів доставка по Європі
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--muted reveal" id="new">
+        <div class="container">
+          <div class="section__head">
+            <h2 data-i18n="new.title">Новий дроп</h2>
+            <p class="section__subtitle" data-i18n="new.subtitle">
+              Лімітована капсула худі, тішок та курток у casual-силуетах.
+            </p>
+          </div>
+
+          <div class="product-grid" id="newGrid"></div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="shop">
+        <div class="container">
+          <div class="section__head section__head--row">
+            <div>
+              <h2 data-i18n="shop.title">Магазин</h2>
+              <p class="section__subtitle" data-i18n="shop.subtitle">
+                Обрані позиції з нашого Telegram та Instagram-каналу.
+              </p>
+            </div>
+
+            <div class="shop-filters">
+              <label class="shop-filters__item">
+                <span data-i18n="filters.category">Категорія</span>
+                <select id="categoryFilter">
+                  <option value="all" data-i18n="filters.all">Усе</option>
+                  <option value="hoodie" data-i18n="filters.hoodies">Худі</option>
+                  <option value="tshirt" data-i18n="filters.tshirts">Футболки</option>
+                  <option value="outerwear" data-i18n="filters.outerwear">Куртки</option>
+                  <option value="pants" data-i18n="filters.pants">Штани</option>
+                </select>
+              </label>
+
+              <label class="shop-filters__item">
+                <span data-i18n="filters.sort">Сортування</span>
+                <select id="sortFilter">
+                  <option value="new" data-i18n="filters.sortNew">Спочатку нові</option>
+                  <option value="priceLow" data-i18n="filters.sortLow">Від дешевших</option>
+                  <option value="priceHigh" data-i18n="filters.sortHigh">Від дорожчих</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+
+      <section class="section section--muted reveal" id="about">
+        <div class="container about">
+          <div class="about__text">
+            <h2 data-i18n="about.title">Про CASUALSUA</h2>
+
+            <p data-i18n="about.p1">
+              CASUALSUA — кураторський проєкт, який переносить атмосферу футбольної casual-культури і преміального streetwear з Telegram на повноцінний сайт.
+            </p>
+
+            <p data-i18n="about.p2">
+              Кожна річ проходить ручну перевірку, а підбір колекції — це мікс актуальних силуетів, оригінальних матеріалів та чистої класики.
+            </p>
+
+            <p data-i18n="about.p3">
+              Ми не женемося за логотипами. Нам важливо, як річ сидить у реальному фіті — тому в магазині тільки перевірені позиції.
+            </p>
+          </div>
+
+          <div class="about__card">
+            <h3 data-i18n="about.cardTitle">Де нас знайти</h3>
+            <ul class="about__list">
+              <li data-i18n="about.item1">Telegram: @casualsua — актуальні дропи</li>
+              <li data-i18n="about.item2">Instagram: daily looks, архів, фіти</li>
+              <li data-i18n="about.item3">Відправка по Україні та ЄС</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="contact">
+        <div class="container contact">
+          <div class="contact__text">
+            <h2 data-i18n="contact.title">Замовлення та співпраця</h2>
+            <p data-i18n="contact.subtitle">
+              Напишіть нам у Telegram або скористайтесь формою — ми підберемо розмір, зробимо додаткові фото і допоможемо з замовленням.
+            </p>
+
+            <div class="contact__channels">
+              <div class="contact__channel">
+                <span class="contact__label">Telegram</span>
+                <a href="https://t.me/casualsua" target="_blank">@casualsua</a>
+              </div>
+
+              <div class="contact__channel">
+                <span class="contact__label">Instagram</span>
+                <a href="#" target="_blank">instagram.com/casualsua</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact__form" id="contactForm">
+            <div class="field">
+              <label data-i18n="form.name">Ім'я</label>
+              <input type="text" id="name" />
+            </div>
+
+            <div class="field">
+              <label data-i18n="form.phone">Телефон</label>
+              <input type="text" id="phone" />
+            </div>
+
+            <div class="field">
+              <label data-i18n="form.message">Повідомлення</label>
+              <textarea id="message"></textarea>
+            </div>
+
+            <button class="btn btn--primary" type="submit">
+              <span data-i18n="form.send">Відправити</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__brand">
+        <div class="logo">
+          <span class="logo__mark"></span>
+          <span class="logo__text">CASUALSUA</span>
+        </div>
+        <p class="footer__text">
+          Curated streetwear & casual selection. Demo-store for portfolio.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <div class="footer__column">
+          <span class="footer__label">Навігація</span>
+          <a href="#hero">Головна</a>
+          <a href="#shop">Магазин</a>
+          <a href="#about">Про бренд</a>
+          <a href="#contact">Контакти</a>
+        </div>
+
+        <div class="footer__column">
+          <span class="footer__label">Контакти</span>
+          <a href="https://t.me/casualsua" target="_blank">Telegram</a>
+          <a href="#">Instagram</a>
+        </div>
+
+        <div class="footer__column">
+          <span class="footer__label">Статус</span>
+          <span>Demo / concept store</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span>© CASUALSUA</span>
+        <span>Зроблено для портфоліо</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart" id="cartDrawer">
+    <div class="cart__header">
+      <h3 data-i18n="cart.title">Кошик</h3>
+      <button
+        type="button"
+        class="icon-button cart__close"
+        id="cartClose"
+        aria-label="Close cart"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="cart__body">
+      <div class="cart__items" id="cartItems"></div>
+
+      <div class="cart__empty" id="cartEmpty">
+        <p data-i18n="cart.empty">
+          Кошик порожній. Додайте речі з каталогу.
+        </p>
+      </div>
+    </div>
+
+    <div class="cart__footer">
+      <div class="cart__summary">
+        <span data-i18n="cart.total">Разом</span>
+        <span id="cartTotal">€0</span>
+      </div>
+      <button
+        class="btn btn--primary btn--full"
+        type="button"
+        id="cartCheckout"
+      >
+        <span data-i18n="cart.checkout">
+          Оформити замовлення (demo)
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
